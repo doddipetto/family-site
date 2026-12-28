@@ -286,3 +286,23 @@ a.btn{display:inline-block;text-decoration:none;line-height:28px}
 .fam>h2 .dot{font-weight:400}
 .kind{font-size:21px;font-weight:400;color:var(--gold);margin:34px 0 10px}
 .kind span{color:var(--soft);font-size:16px;margin-left:4px}
+
+/* degrees of kinship */
+.kin select,.seen select{min-height:42px;max-width:100%;padding:6px 10px;background:var(--deep);border:1px solid #66769f;border-radius:4px}
+.kin option,.kin optgroup,.seen option,.seen optgroup{background:var(--deep)}
+.kin{background:var(--panel);border-radius:4px;padding:16px 20px;max-width:66ch;margin-bottom:26px}
+.kin p{margin:10px 0 0}
+.kin .say{font-size:21px;line-height:1.35}
+.kin .deg{margin-top:2px;color:var(--gold)}
+.road{list-style:none;margin:14px 0 8px;padding:0}
+.road li{position:relative;padding:3px 0 3px 22px;line-height:1.4}
+.road li::before{content:"";position:absolute;left:3px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.road li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:20px;bottom:-12px;width:1px;background:var(--soft)}
+.road small{color:var(--soft);font-size:15px;margin-left:4px}
+.seen{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:15.5px;color:var(--soft)}
+.seen label{white-space:nowrap}
+.seen select{flex:1;min-width:0;min-height:38px;padding:4px 8px;color:var(--ink)}
+#tree .pp .gr rect{fill:#e9cf94;stroke:#0f1930;stroke-width:1.5;stroke-opacity:1}
+#tree .pp .gr.law rect{fill:#0f1930;stroke:#a4aeca;stroke-width:1.2}
+#tree .gr text{fill:#0a1124;font-weight:600;font-family:"Palatino Linotype",Palatino,'EB Garamond',Georgia,serif}
+#tree .gr.law text{fill:#f4eedd;font-weight:400}
