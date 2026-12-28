@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Family site</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--deep)}
+#lock form{width:min(100%,380px)}
+#lock h1{font-size:48px;margin:0 0 6px}
+#lock label{display:block;margin:22px 0 6px}
+#lock input[type=password],#lock input[type=text]{width:100%;padding:11px 12px;background:var(--panel);border:1px solid #66769f;border-radius:4px}
+#lock .row{display:flex;gap:9px;align-items:center;margin:12px 0}
+#lock .row input{width:18px;height:18px;accent-color:var(--gold)}
+#lock button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:4px;background:var(--gold);color:#0a1124;font-weight:600;cursor:pointer}
+#lock button:disabled{opacity:.6;cursor:default}
+#msg{min-height:1.6em;margin-top:14px;color:#ffc9b8}
+</style>
+</head>
+<body>
+<div id="lock"><form>
+  <h1>Family site</h1>
+  <p class="small">This site is private. Type the password you were given.</p>
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus>
+  <label class="row"><input id="see" type="checkbox"> Show password</label>
+  <label class="row"><input id="keep" type="checkbox"> Remember me on this device</label>
+  <button>Open</button>
+  <p id="msg" role="alert"></p>
+</form></div>
+<div id="site" hidden></div>
+<script src="lock.js"></script>
+</body>
+</html>
