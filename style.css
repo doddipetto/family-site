@@ -111,8 +111,8 @@ figcaption time{color:var(--gold)}
 figcaption .who{display:block;font-size:15.5px;margin-top:4px}
 
 /* acts */
-.act{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;padding:24px 0;border-top:1px solid var(--line)}
-.act .pic img{height:150px;object-fit:cover;object-position:top}
+.act{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;padding:24px 0;border-top:1px solid var(--line)}
+.act .pic img{height:230px;object-fit:cover;object-position:top left}
 .act .none{height:150px;display:grid;place-items:center;text-align:center;background:var(--panel);border-radius:3px;color:var(--soft);font-size:15px;padding:12px}
 .act p{margin:4px 0 8px}
 
@@ -212,7 +212,7 @@ a.btn{display:inline-block;text-decoration:none;line-height:28px}
   body{font-size:17px}
   .facts li{grid-template-columns:1fr}
   .act{grid-template-columns:1fr;gap:14px}
-  .act .pic{max-width:260px}
+  .act .pic img{height:220px}
   .act .none{height:auto;padding:14px;place-items:start;text-align:left}
   .years li{grid-template-columns:50px 10px minmax(0,1fr);gap:12px}
   .years .y{font-size:19px}
@@ -234,8 +234,10 @@ a.btn{display:inline-block;text-decoration:none;line-height:28px}
   #viewer .top{padding:8px 10px}
   #viewer .top button{padding:0 9px}
 }
-.act.text{grid-template-columns:minmax(0,1fr)}
-.act.text>div:first-child{display:none}
+.see{background:none;border:0;padding:4px 0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+#viewer:not(.talk) .stage{touch-action:pan-x pan-y;user-select:none}
+#viewer:not(.talk) .stage.big{cursor:grab}
+#viewer:not(.talk) .stage.big img{margin:auto}
 
 /* names and comments on photos */
 .pic .cnt{position:absolute;left:8px;bottom:8px;background:var(--gold);color:var(--deep);font-weight:400;font-size:14px;padding:2px 9px;border-radius:3px}
