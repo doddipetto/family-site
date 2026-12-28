@@ -306,3 +306,25 @@ a.btn{display:inline-block;text-decoration:none;line-height:28px}
 #tree .pp .gr.law rect{fill:#0f1930;stroke:#a4aeca;stroke-width:1.2}
 #tree .gr text{fill:#0a1124;font-weight:600;font-family:"Palatino Linotype",Palatino,'EB Garamond',Georgia,serif}
 #tree .gr.law text{fill:#f4eedd;font-weight:400}
+
+/* the owner's area */
+.own{color:var(--ink);text-decoration:none;white-space:nowrap;padding:4px 2px;border-bottom:2px solid transparent}
+.own:hover{color:var(--gold)}
+.own[aria-current]{border-color:var(--gold)}
+.own b{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:#ffc9b8;color:var(--deep);font-size:14px;line-height:22px;text-align:center}
+.tabs .chips{margin-bottom:14px}
+#gs{min-height:1.5em}
+.lost{color:#ffc9b8}
+.todo{display:grid;gap:22px;margin:8px 0 40px;justify-items:start}
+.todo article{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;background:var(--panel);border-radius:4px;padding:20px}
+.todo h2{margin:0 0 2px;font-size:21px}
+.todo p{margin:0 0 4px}
+.shot{align-self:start;display:grid;place-items:center;min-height:180px;background:var(--deep);border-radius:3px}
+.shot img{display:block;max-width:100%;max-height:60vh}
+.todo label{display:block;margin:12px 0 4px;font-size:15.5px;color:var(--soft)}
+.todo input,.todo textarea{width:100%;min-height:44px;padding:8px 12px;background:var(--deep);border:1px solid #66769f;border-radius:4px}
+.todo textarea{min-height:76px;resize:vertical}
+.do{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media(max-width:900px){.own{margin-left:auto;font-size:16px}.own+.plus{margin-left:12px}}
+@media(max-width:700px){.todo article{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}.shot{min-height:120px}}
+@media(max-width:420px){.own b{margin-left:4px;padding:0 4px;min-width:20px}.own~.plus{padding:1px 10px}header:has(.own) .brand{font-size:25px}}
