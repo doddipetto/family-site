@@ -3,9 +3,9 @@
 (async () => {
   const $ = id => document.getElementById(id), form = document.querySelector('#lock form'), btn = form.querySelector('button'), say = t => { $('msg').textContent = t; };
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), KEY = 'family-site-key';
-  if (!window.crypto?.subtle) { say('This browser cannot open the site. Use an up-to-date browser and an https address.'); btn.disabled = true; return; }
+  if (!window.crypto?.subtle) { say('Questo browser non riesce ad aprire il sito. Usa un browser aggiornato e un indirizzo https.'); btn.disabled = true; return; }
   let meta;
-  try { const r = await fetch('lock.json', { cache: 'no-store' }); if (!r.ok) throw 0; meta = await r.json(); } catch { say('The site did not load. Check your connection and reload the page.'); btn.disabled = true; return; }
+  try { const r = await fetch('lock.json', { cache: 'no-store' }); if (!r.ok) throw 0; meta = await r.json(); } catch { say('Il sito non si è caricato. Controlla la connessione e ricarica la pagina.'); btn.disabled = true; return; }
   const net = window.fetch.bind(window);
   const open = async (key, name) => {
     const r = await net(meta.files[name] + '?v=' + meta.build); if (!r.ok) throw new Error('network');
@@ -17,21 +17,21 @@
   const start = async key => {
     const [body, data, app] = await Promise.all(['body.html', 'data.js', 'app.js'].map(n => text(key, n)));
     window.fetch = (u, o) => typeof u === 'string' && meta.files[u] ? open(key, u).then(b => new Response(b)) : net(u, o);
-    $('lock').remove(); const s = $('site'); s.outerHTML = body; document.title = (body.match(/data-title="([^"]+)"/) || [, 'Family site'])[1];
+    $('lock').remove(); const s = $('site'); s.outerHTML = body; document.title = (body.match(/data-title="([^"]+)"/) || [, 'Sito di famiglia'])[1];
     for (const code of [data, app]) { const e = document.createElement('script'); e.textContent = code; document.body.append(e); }
   };
-  try { const k = localStorage.getItem(KEY); if (k) { say('Opening…'); btn.disabled = true; await start(await load(b64(k))); return; } } catch (e) { if (e.message !== 'network') localStorage.removeItem(KEY); say(''); }
+  try { const k = localStorage.getItem(KEY); if (k) { say('Apro il sito…'); btn.disabled = true; await start(await load(b64(k))); return; } } catch (e) { if (e.message !== 'network') localStorage.removeItem(KEY); say(''); }
   btn.disabled = false;
   $('see').onchange = e => { $('pw').type = e.target.checked ? 'text' : 'password'; };
   form.onsubmit = async ev => {
-    ev.preventDefault(); btn.disabled = true; say('Opening…');
+    ev.preventDefault(); btn.disabled = true; say('Apro il sito…');
     try {
       const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('pw').value.normalize('NFC').trim()), 'PBKDF2', false, ['deriveBits']);
       const raw = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(meta.salt), iterations: meta.iterations }, base, 256);
       const keep = $('keep').checked; await start(await load(raw));
       if (keep) try { localStorage.setItem(KEY, btoa(String.fromCharCode(...new Uint8Array(raw)))); } catch {}
     } catch (e) {
-      btn.disabled = false; say(e.name === 'OperationError' ? 'That password is not right. Try again.' : 'The site did not load. Check your connection and try again.'); $('pw')?.focus();
+      btn.disabled = false; say(e.name === 'OperationError' ? 'La password non è giusta. Riprova.' : 'Il sito non si è caricato. Controlla la connessione e riprova.'); $('pw')?.focus();
     }
   };
 })();
